@@ -1,0 +1,23 @@
+@model IEnumerable<Department>
+@{ ViewData["Title"] = "Departments"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Departments</h2>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</div>
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark"><tr><th>Id</th><th>Name</th><th>Courses</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var d in Model)
+    {
+        <tr>
+            <td>@d.Id</td>
+            <td>@d.Name</td>
+            <td>@d.Courses.Count</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@d.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

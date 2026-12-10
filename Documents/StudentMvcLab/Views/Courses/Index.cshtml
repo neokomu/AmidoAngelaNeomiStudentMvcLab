@@ -1,0 +1,45 @@
+@model IEnumerable<Course>
+@{ ViewData["Title"] = "Courses"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Courses</h2>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</div>
+
+<form asp-action="Index" method="get" class="card card-body shadow-sm mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label fw-semibold">Search Course Title</label>
+            <input type="text" name="searchString" value="@ViewBag.CurrentSearch"
+                   class="form-control" placeholder="e.g., ADET, OOP..." />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Filter by Department</label>
+            <select name="departmentId" asp-items="ViewBag.Departments" class="form-select">
+                <option value="">-- All Departments --</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead class="table-dark"><tr><th>Id</th><th>Title</th><th>Department</th><th>Enrolled</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.Id</td>
+            <td>@c.Title</td>
+            <td>@c.Department?.Name</td>
+            <td>@c.Enrollments.Count</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
